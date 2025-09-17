@@ -20,5 +20,5 @@ def quote_list(request):
             q.views += 1
             q.save()
 
-            return render(request, "random.html", {"quote": q})
+            return render(request, "quote_list.html", {"quote": q})
 
