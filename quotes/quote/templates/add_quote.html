@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить цитату или источник</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="max-w-2xl mx-auto px-4 relative">
+        <div class="absolute top-0 right-0 mt-4">
+            <a href="{% url 'quote_list' %}" class="inline-flex items-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors shadow-sm">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Назад
+            </a>
+        </div>
+
+        <div class="text-center mb-8 pt-12">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Добавить цитату или источник</h1>
+            <p class="text-gray-600">Выберите что хотите создать</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <div class="border-b border-gray-200 pb-4 mb-4">
+                <h2 class="text-xl font-semibold text-gray-800">📚 Добавить источник</h2>
+            </div>
+            
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="save_source" value="1">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Название источника
+                        </label>
+                        {{ formS.name }}
+                        {% if formS.name.errors %}
+                            <p class="mt-1 text-sm text-red-600">{{ formS.name.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Тип источника
+                        </label>
+                        {{ formS.type }}
+                        {% if formS.type.errors %}
+                            <p class="mt-1 text-sm text-red-600">{{ formS.type.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <button type="submit" name="save_source" class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                    Сохранить источник
+                </button>
+            </form>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <div class="border-b border-gray-200 pb-4 mb-4">
+                <h2 class="text-xl font-semibold text-gray-800">💭 Добавить цитату</h2>
+            </div>
+            
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="save_quote" value="1">
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">
+                        Текст цитаты
+                    </label>
+                    {{ formQ.text }}
+                    {% if formQ.text.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ formQ.text.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Вес (важность)
+                        </label>
+                        {{ formQ.weight }}
+                        {% if formQ.weight.errors %}
+                            <p class="mt-1 text-sm text-red-600">{{ formQ.weight.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Источник
+                        </label>
+                        {{ formQ.source }}
+                        {% if formQ.source.errors %}
+                            <p class="mt-1 text-sm text-red-600">{{ formQ.source.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <button type="submit" name="save_quote" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                    Сохранить цитату
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.classList.add('w-full', 'px-3', 'py-2', 'border', 'border-gray-300', 
+                                 'rounded-md', 'focus:ring-2', 'focus:ring-blue-500', 
+                                 'focus:border-blue-500');
+            });
+
+            const textareas = document.querySelectorAll('textarea');
+            textareas.forEach(textarea => {
+                textarea.classList.add('min-h-[100px]');
+            });
+
+            const errorElements = document.querySelectorAll('.errorlist');
+            errorElements.forEach(element => {
+                element.classList.add('list-none', 'mt-2', 'p-0');
+                element.querySelectorAll('li').forEach(li => {
+                    li.classList.add('text-sm', 'text-red-600', 'bg-red-50', 'px-3', 'py-2', 'rounded-md', 'border', 'border-red-200');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
