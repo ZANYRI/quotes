@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Топ цитат</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4 relative">
+        <div class="absolute top-4 right-4">
+            <a href="{% url 'quote_list' %}" class="inline-flex items-center bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors shadow-sm">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Назад
+            </a>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pt-12">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">🔥 Топ цитат</h1>
+                <p class="text-gray-600">Лучшие цитаты по популярности</p>
+            </div>
+            
+            <div class="mt-4 sm:mt-0">
+                <form method="get" class="flex items-center space-x-2">
+                    <label for="sort" class="text-sm font-medium text-gray-700">
+                        Сортировать по:
+                    </label>
+                    <select name="sort" id="sort" onchange="this.form.submit()" 
+                            class="px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="likes" {% if sort == 'likes' %}selected{% endif %}>Лайки</option>
+                        <option value="dislikes" {% if sort == 'dislikes' %}selected{% endif %}>Дизлайки</option>
+                        <option value="views" {% if sort == 'views' %}selected{% endif %}>Просмотры</option>
+                        <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Рейтинг</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            {% for quote in quotes %}
+                <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mt-1">
+                            <span class="text-blue-600 font-semibold text-sm">{{ forloop.counter }}</span>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <blockquote class="text-gray-800 mb-3 italic leading-relaxed">
+                                "{{ quote.text }}"
+                            </blockquote>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <span class="text-gray-600">
+                                        <i class="fas fa-user mr-1"></i>
+                                        {{ quote.source.name }}
+                                    </span>
+                                    <span class="text-gray-500">
+                                        <i class="fas fa-tag mr-1"></i>
+                                        {{ quote.source.get_type_display }}
+                                    </span>
+                                </div>
+                                
+                                <div class="flex items-center space-x-6">
+                                    <div class="flex items-center space-x-1 text-gray-600">
+                                        <span>👍</span>
+                                        <span class="font-medium">{{ quote.likes }}</span>
+                                    </div>
+                                    <div class="flex items-center space-x-1 text-gray-600">
+                                        <span>👎</span>
+                                        <span class="font-medium">{{ quote.dislikes }}</span>
+                                    </div>
+                                    <div class="flex items-center space-x-1 text-gray-600">
+                                        <span>👁️</span>
+                                        <span class="font-medium">{{ quote.views }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                    <div class="text-gray-500">
+                        <div class="text-4xl mb-4">📝</div>
+                        <h3 class="text-lg font-medium mb-2">Цитат пока нет</h3>
+                        <p class="text-sm">Будьте первым, кто добавит цитату!</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="{% url 'add_quote' %}" 
+               class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition-colors shadow-lg mr-4">
+                <i class="fas fa-plus mr-2"></i>
+                Добавить цитату
+            </a>
+        </div>
+    </div>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</body>
+</html>
