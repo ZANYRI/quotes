@@ -30,7 +30,7 @@
             <blockquote class="text-lg text-gray-700 italic mb-4">
                 {{ quote.text }}
             </blockquote>
-            <p class="text-gray-600 text-right">— {{ quote.source.get_type_display }}</p>
+            <p class="text-gray-600 text-right">— {{quote.source.name}} ({{ quote.source.get_type_display }})</p>
         </div>
 
         <div class="flex justify-between items-center">
